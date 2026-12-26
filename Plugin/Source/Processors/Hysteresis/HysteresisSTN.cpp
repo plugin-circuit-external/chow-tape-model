@@ -66,9 +66,13 @@ HysteresisSTN::HysteresisSTN()
             }
         };
 
+#if JUCE_WASM // there may be no further thread
+        loadModelSet (widthLoadIdx++);
+#else
         futures.push_back (std::async (std::launch::async,
                                        [=, &widthLoadIdx]
                                        { loadModelSet (widthLoadIdx++); }));
+#endif
     }
 
     for (auto& f : futures)

@@ -1,5 +1,4 @@
 #include "WowFlutterProcessor.h"
-#include "../../GUI/Visualizers/LightMeter.h"
 
 WowFlutterProcessor::WowFlutterProcessor (AudioProcessorValueTreeState& vts)
 {

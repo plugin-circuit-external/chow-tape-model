@@ -9,6 +9,7 @@
 */
 
 #include "PluginProcessor.h"
+#if ! CHOWTAPE_HEADLESS
 #include "GUI/ModulatableSlider.h"
 #include "GUI/OnOff/PowerButton.h"
 #include "GUI/OversamplingMenu.h"
@@ -17,7 +18,15 @@
 #include "GUI/TooltipComp.h"
 #include "GUI/Visualizers/MixGroupViz.h"
 #include "GUI/WowFlutterMenu.h"
+#endif
 #include "Presets/PresetManager.h"
+
+#if JUCE_WASM && ! CHOWTAPE_HEADLESS
+#include "WebPresetsComp.h"
+using PresetsMenu = WebPresetsComp;
+#elif ! CHOWTAPE_HEADLESS
+using PresetsMenu = chowdsp::PresetsComp;
+#endif
 
 #if JUCE_IOS
 #include "GUI/IOSOnly/ScrollView.h"
@@ -45,10 +54,14 @@ ChowtapeModelAudioProcessor::ChowtapeModelAudioProcessor() : inputFilters (vts),
                                                              chewer (vts),
                                                              lossFilter (vts),
                                                              flutter (vts),
+#if ! CHOWTAPE_HEADLESS
                                                              onOffManager (vts, this),
+#endif
                                                              mixGroupsController (vts, this)
 {
+#if ! CHOWTAPE_HEADLESS
     pluginSettings->initialise (settingsFilePath);
+#endif
 
     chowdsp::ParamUtils::loadParameterPointer (inGainDBParam, vts, inGainTag);
     chowdsp::ParamUtils::loadParameterPointer (outGainDBParam, vts, outGainTag);
@@ -62,7 +75,9 @@ ChowtapeModelAudioProcessor::ChowtapeModelAudioProcessor() : inputFilters (vts),
     scope = magicState.createAndAddObject<TapeScope> ("scope");
     flutter.initialisePlots (magicState);
 
+#if ! CHOWTAPE_HEADLESS
     LookAndFeel::setDefaultLookAndFeel (&myLNF);
+#endif
 
     PluginHostType hostType;
     if (hostType.isRenoise()) // Renoise has different gain staging, so we handle that here
@@ -219,6 +234,16 @@ void ChowtapeModelAudioProcessor::latencyCompensation()
     dryDelay.process (dsp::ProcessContextReplacing<float> { block });
 }
 
+#if JUCE_WASM
+void ChowtapeModelAudioProcessor::setIsStereo (bool isStereo)
+{
+    magicState.getPropertyAsValue (isStereoTag).setValue (isStereo);
+}
+#endif
+
+#if CHOWTAPE_HEADLESS
+AudioProcessorEditor* ChowtapeModelAudioProcessor::createEditor() { return nullptr; }
+#else
 AudioProcessorEditor* ChowtapeModelAudioProcessor::createEditor()
 {
     if (openGLHelper == nullptr)
@@ -226,7 +251,7 @@ AudioProcessorEditor* ChowtapeModelAudioProcessor::createEditor()
 
     auto builder = std::make_unique<foleys::MagicGUIBuilder> (magicState);
     builder->registerJUCEFactories();
-    builder->registerFactory ("presets", &chowdsp::PresetsItem<ChowtapeModelAudioProcessor>::factory);
+    builder->registerFactory ("presets", &chowdsp::PresetsItem<ChowtapeModelAudioProcessor, PresetsMenu>::factory);
     builder->registerFactory ("TooltipComp", &TooltipItem::factory);
     builder->registerFactory ("ModSlider", &ModSliderItem::factory);
     builder->registerFactory ("TitleComp", &TitleItem::factory);
@@ -286,6 +311,7 @@ AudioProcessorEditor* ChowtapeModelAudioProcessor::createEditor()
 
     return editor;
 }
+#endif // CHOWTAPE_HEADLESS
 
 void ChowtapeModelAudioProcessor::getStateInformation (MemoryBlock& destData)
 {

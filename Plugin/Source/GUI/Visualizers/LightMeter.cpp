@@ -10,6 +10,7 @@ void LightMeter::pushSamples (const juce::AudioBuffer<float>& buffer)
     resetLastDataFlag();
 }
 
+#if ! CHOWTAPE_HEADLESS
 void LightMeter::createPlotPaths (juce::Path& path, juce::Path& filledPath, juce::Rectangle<float> bounds, foleys::MagicPlotComponent&)
 {
     const auto centre = bounds.getCentre();
@@ -23,3 +24,4 @@ void LightMeter::createPlotPaths (juce::Path& path, juce::Path& filledPath, juce
 
     filledPath = path;
 }
+#endif

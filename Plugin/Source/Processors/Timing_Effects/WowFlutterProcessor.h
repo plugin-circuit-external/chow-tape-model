@@ -2,6 +2,7 @@
 #define WOWFLUTTERPROCESSOR_H_INCLUDED
 
 #include "../BypassProcessor.h"
+#include "../../GUI/Visualizers/LightMeter.h"
 #include "../Hysteresis/DCBlocker.h"
 #include "FlutterProcess.h"
 #include "WowProcess.h"
@@ -16,6 +17,11 @@ public:
 
     void prepareToPlay (double sampleRate, int samplesPerBlock, int numChannels);
     void processBlock (AudioBuffer<float>&);
+
+#if JUCE_WASM
+    LightMeter& getWowMeter() { return *wowPlot; }
+    LightMeter& getFlutterMeter() { return *flutterPlot; }
+#endif
 
 private:
     void processWetBuffer (AudioBuffer<float>& buffer);
@@ -34,7 +40,7 @@ private:
 
     WowProcess wowProcessor;
     FlutterProcess flutterProcessor;
-    foleys::MagicPlotSource *wowPlot = nullptr, *flutterPlot = nullptr;
+    LightMeter *wowPlot = nullptr, *flutterPlot = nullptr;
 
     enum
     {

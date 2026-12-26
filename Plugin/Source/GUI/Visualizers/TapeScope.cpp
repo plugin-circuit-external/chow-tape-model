@@ -13,8 +13,13 @@ void TapeScope::setNumChannels (int newNumChannels) { numChannels = newNumChanne
 void TapeScope::prepareToPlay (double newSampleRate, int samplesPerBlockExpected)
 {
     MagicOscilloscope::prepareToPlay (newSampleRate, samplesPerBlockExpected);
+#if JUCE_WASM
+    inputSource.setupSource (newSampleRate, rmsMS);
+    outputSource.setupSource (newSampleRate, rmsMS);
+#else
     inputSource.setupSource (numChannels, newSampleRate, rmsMS, rmsMS);
     outputSource.setupSource (numChannels, newSampleRate, rmsMS, rmsMS);
+#endif
 }
 
 void TapeScope::pushSamplesIO (const AudioBuffer<float>& buffer, AudioType type)
@@ -31,6 +36,7 @@ void TapeScope::pushSamplesIO (const AudioBuffer<float>& buffer, AudioType type)
     }
 }
 
+#if ! CHOWTAPE_HEADLESS
 void TapeScope::createPlotPaths (Path& path, Path& filledPath, Rectangle<float> bounds, MagicPlotComponent& component)
 {
     // plot normal scope, with no fill
@@ -38,7 +44,7 @@ void TapeScope::createPlotPaths (Path& path, Path& filledPath, Rectangle<float> 
     filledPath.clear();
 
     // get strings for I/O dB meters
-    auto getDBString = [] (const MagicLevelSource& source, AudioType type) -> String
+    auto getDBString = [] (const LevelSource& source, AudioType type) -> String
     {
         String prefix = type == Input ? "IN: " : "OUT: ";
         auto dBVal = Decibels::gainToDecibels (source.getRMSvalue (0), -80.0f);
@@ -56,7 +62,11 @@ void TapeScope::createPlotPaths (Path& path, Path& filledPath, Rectangle<float> 
 
     auto drawLabel = [b, &filledPath, labelHeight, font] (const String& textStr, float x)
     {
+#if JUCE_MAJOR_VERSION >= 8
+        auto width = GlyphArrangement::getStringWidth (font, textStr);
+#else
         auto width = font.getStringWidthFloat (textStr);
+#endif
         x = x < b.getCentreX() ? x : x - width;
 
         GlyphArrangement text;
@@ -67,3 +77,4 @@ void TapeScope::createPlotPaths (Path& path, Path& filledPath, Rectangle<float> 
     drawLabel (inputMeter, b.getX() + xPad);
     drawLabel (outputMeter, b.getRight() - xPad);
 }
+#endif

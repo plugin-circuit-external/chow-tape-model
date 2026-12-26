@@ -1,0 +1,131 @@
+title = "CHOW Tape Model"
+description = "Physical model of a reel-to-reel tape machine: saturation, bias, tape loss, wow and flutter, degradation and chewed-up tape"
+authors = ["Jatin Chowdhury"]
+license = "GPL-3.0-only"
+homepage = "https://chowdsp.com"
+
+[upstream]
+repository = "https://github.com/jatinchowdhury18/AnalogTapeModel"
+commit = "604372e4ffd9690c3e283362e4598cb43edbb475"
+changes = "Built for WebAssembly, with the editor as a separate web module. Without the automatic updates."
+
+# Not the commit CHOW Tape Model uses: that is for non-commercial projects only. See wclap/foleys_gui_magic/CHANGES.md
+[[component]]
+name = "foleys_gui_magic"
+license = "BSD-3-Clause"
+url = "https://github.com/ffAudio/foleys_gui_magic"
+revision = "7703def6"
+copyright = ["Copyright (c) 2019-2023, Foleys Finest Audio - Daniel Walz"]
+note = "changed for this port"
+paths = ["wclap/foleys_gui_magic"]
+notice = ["wclap/foleys_gui_magic/LICENSE.md", "wclap/foleys_gui_magic/CHANGES.md"]
+
+# chowdsp_utils has a licence for each module, named in the module's header
+[[component]]
+name = "chowdsp_utils (filters, DSP utilities, sources, data structures, plugin base, GUI)"
+license = "GPL-3.0-only"
+url = "https://github.com/Chowdhury-DSP/chowdsp_utils"
+revision = "39851f12"
+copyright = ["Copyright (c) Jatin Chowdhury, Chowdhury DSP"]
+paths = ["Plugin/modules/chowdsp_utils/modules/dsp/chowdsp_filters", "Plugin/modules/chowdsp_utils/modules/dsp/chowdsp_dsp_utils", "Plugin/modules/chowdsp_utils/modules/dsp/chowdsp_sources", "Plugin/modules/chowdsp_utils/modules/dsp/chowdsp_dsp_data_structures", "Plugin/modules/chowdsp_utils/modules/plugin/chowdsp_plugin_base", "Plugin/modules/chowdsp_utils/modules/plugin/chowdsp_plugin_utils", "Plugin/modules/chowdsp_utils/modules/gui/chowdsp_gui", "Plugin/modules/chowdsp_utils/modules/gui/chowdsp_foleys"]
+notice = ["wclap/licenses/GPL-3.0.txt"]
+
+[[component]]
+name = "chowdsp_utils (core, JSON, listeners, reflection, maths, SIMD, parameters, presets, version)"
+license = "BSD-3-Clause"
+url = "https://github.com/Chowdhury-DSP/chowdsp_utils"
+revision = "39851f12"
+copyright = ["Copyright (c) Jatin Chowdhury, Chowdhury DSP"]
+paths = ["Plugin/modules/chowdsp_utils/modules/common/chowdsp_core", "Plugin/modules/chowdsp_utils/modules/common/chowdsp_json", "Plugin/modules/chowdsp_utils/modules/common/chowdsp_listeners", "Plugin/modules/chowdsp_utils/modules/common/chowdsp_reflection", "Plugin/modules/chowdsp_utils/modules/dsp/chowdsp_math", "Plugin/modules/chowdsp_utils/modules/dsp/chowdsp_simd", "Plugin/modules/chowdsp_utils/modules/plugin/chowdsp_parameters", "Plugin/modules/chowdsp_utils/modules/plugin/chowdsp_presets", "Plugin/modules/chowdsp_utils/modules/plugin/chowdsp_version"]
+notice = ["kit:licenses/BSD-3-Clause.txt"]
+
+[[component]]
+name = "RTNeural"
+license = "BSD-3-Clause"
+url = "https://github.com/jatinchowdhury18/RTNeural"
+revision = "0ec5023f"
+paths = ["Plugin/modules/RTNeural/RTNeural"]
+notice = ["Plugin/modules/RTNeural/LICENSE"]
+
+[[component]]
+name = "JSON for Modern C++"
+license = "MIT"
+url = "https://github.com/nlohmann/json"
+paths = ["Plugin/modules/chowdsp_utils/modules/common/chowdsp_json/third_party/nlohmann", "Plugin/modules/RTNeural/modules/json"]
+notice = ["wclap/licenses/json-MIT.txt"]
+
+[[component]]
+name = "rocket"
+license = "LicenseRef-Public-Domain"
+url = "https://github.com/tripleslash/rocket"
+copyright = ["Michael Bleis"]
+paths = ["Plugin/modules/chowdsp_utils/modules/common/chowdsp_listeners/third_party/rocket.hpp"]
+notice = ["Plugin/modules/chowdsp_utils/modules/common/chowdsp_listeners/third_party/rocket.hpp"]
+
+[[component]]
+name = "moodycamel's queues"
+license = "BSD-2-Clause AND Zlib"
+url = "https://github.com/cameron314/readerwriterqueue"
+note = "with Jeff Preshing's semaphore, under the zlib licence"
+paths = ["Plugin/modules/chowdsp_utils/modules/dsp/chowdsp_dsp_data_structures/third_party/moodycamel"]
+notice = ["Plugin/modules/chowdsp_utils/modules/dsp/chowdsp_dsp_data_structures/third_party/moodycamel/LICENSE.md", "Plugin/modules/chowdsp_utils/modules/dsp/chowdsp_dsp_data_structures/third_party/moodycamel/atomicops.h:440-462"]
+
+[[component]]
+name = "GCE-Math"
+license = "Apache-2.0"
+url = "https://github.com/kthohr/gcem"
+copyright = ["Copyright 2016-2022 Keith O'Hara", "This product includes software developed by Keith O'Hara (http://www.kthohr.com)"]
+paths = ["Plugin/modules/chowdsp_utils/modules/dsp/chowdsp_math/third_party/gcem"]
+notice = ["Plugin/modules/chowdsp_utils/modules/dsp/chowdsp_math/third_party/gcem/LICENSE"]
+
+[[component]]
+name = "xsimd"
+license = "BSD-3-Clause"
+url = "https://github.com/xtensor-stack/xsimd"
+paths = ["Plugin/modules/chowdsp_utils/modules/dsp/chowdsp_simd/third_party/xsimd", "Plugin/modules/RTNeural/modules/xsimd"]
+notice = ["Plugin/modules/chowdsp_utils/modules/dsp/chowdsp_simd/third_party/xsimd/LICENSE"]
+
+[[component]]
+name = "Roboto Condensed"
+kind = "font"
+license = "Apache-2.0"
+url = "https://github.com/googlefonts/roboto"
+copyright = ["Copyright 2011 Google Inc. All Rights Reserved."]
+note = "in chowdsp_gui once more, beside its own icons"
+paths = ["Plugin/Source/GUI/Assets/RobotoCondensed-Bold.ttf", "Plugin/Source/GUI/Assets/RobotoCondensed-Regular.ttf", "Plugin/modules/chowdsp_utils/modules/gui/chowdsp_gui/Assets/chowdsp_BinaryData.cpp"]
+notice = ["kit:licenses/Apache-2.0.txt"]
+
+[[component]]
+name = "Font Awesome Free: cog"
+kind = "artwork"
+license = "CC-BY-4.0"
+url = "https://fontawesome.com"
+note = "coloured white"
+paths = ["Plugin/Source/GUI/Assets/cog-solid.svg"]
+notice = ["wclap/licenses/font-awesome.txt"]
+
+[[component]]
+name = "fontaudio: powerswitch"
+kind = "artwork"
+license = "CC-BY-4.0"
+url = "https://github.com/fefanto/fontaudio"
+copyright = ["fefanto"]
+note = "coloured by the plugin"
+paths = ["Plugin/Source/GUI/Assets/powerswitch.svg"]
+notice = ["wclap/licenses/fontaudio.txt"]
+
+[[component]]
+name = "Background, knob and arrows"
+kind = "artwork"
+license = "GPL-3.0-only"
+copyright = ["Margus Mets (GUI design)", "Jatin Chowdhury"]
+note = "part of the plugin"
+paths = ["Plugin/Source/GUI/Assets/Background.svg", "Plugin/Source/GUI/Assets/knob.svg", "Plugin/Source/GUI/Assets/pointer.svg", "Plugin/Source/GUI/Assets/LeftArrow.svg", "Plugin/Source/GUI/Assets/RightArrow.svg"]
+notice = ["wclap/licenses/GPL-3.0.txt"]
+
+[[component]]
+name = "ZetaCarinaeModules: Ornstein-Uhlenbeck process"
+license = "GPL-3.0-only"
+url = "https://github.com/mhampton/ZetaCarinaeModules"
+paths = ["Plugin/Source/Processors/Timing_Effects/OHProcess.h"]
+notice = ["wclap/licenses/GPL-3.0.txt"]

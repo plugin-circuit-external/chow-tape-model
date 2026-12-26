@@ -30,7 +30,14 @@ void TooltipComponent::paint (Graphics& g)
 
         auto whitespace = String();
         auto font = g.getCurrentFont();
-        while (font.getStringWidth (whitespace) < font.getStringWidth (name + ": "))
+#if JUCE_MAJOR_VERSION >= 8
+        const auto getWidth = [&font] (const String& text)
+        { return GlyphArrangement::getStringWidthInt (font, text); };
+#else
+        const auto getWidth = [&font] (const String& text)
+        { return font.getStringWidth (text); };
+#endif
+        while (getWidth (whitespace) < getWidth (name + ": "))
             whitespace += " ";
 
         g.setColour (findColour (textColourID));

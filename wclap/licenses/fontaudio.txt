@@ -1,0 +1,5 @@
+fontaudio by @fefanto - https://github.com/fefanto/fontaudio
+License - https://github.com/fefanto/fontaudio/blob/master/README.md#license
+(Icons: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ - Fonts: SIL OFL 1.1 - Code: MIT License)
+
+The icon "powerswitch" (Plugin/Source/GUI/Assets/powerswitch.svg), coloured by the plugin.

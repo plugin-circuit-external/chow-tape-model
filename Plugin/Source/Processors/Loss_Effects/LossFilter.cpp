@@ -64,7 +64,7 @@ void LossFilter::calcHeadBumpFilter (float speedIps, float gapMeters, double fs,
 {
     auto bumpFreq = speedIps * 0.0254f / (gapMeters * 500.0f);
     auto gain = jmax (1.5f * (1000.0f - std::abs (bumpFreq - 100.0f)) / 1000.0f, 1.0f);
-    *filter.state = *dsp::IIR::Coefficients<float>::makePeakFilter (fs, bumpFreq, 2.0f, gain);
+    *filter.state = dsp::IIR::ArrayCoefficients<float>::makePeakFilter (fs, bumpFreq, 2.0f, gain); // doesn't allocate
 }
 
 void LossFilter::calcCoefs (MultiChannelIIR& filter)

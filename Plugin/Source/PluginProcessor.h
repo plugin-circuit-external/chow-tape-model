@@ -10,8 +10,11 @@
 
 #pragma once
 
+// CHOWTAPE_HEADLESS: a processor without its editor and settings
+#if ! CHOWTAPE_HEADLESS
 #include "GUI/MyLNF.h"
 #include "GUI/OnOff/OnOffManager.h"
+#endif
 #include "GUI/Visualizers/TapeScope.h"
 #include "MixGroups/MixGroupsController.h"
 #include "Processors/Chew/ChewProcessor.h"
@@ -60,14 +63,28 @@ public:
     const AudioProcessorValueTreeState& getVTS() const { return vts; }
     AudioProcessorValueTreeState& getVTS() { return vts; }
     const AudioPlayHead::CurrentPositionInfo& getPositionInfo() const { return positionInfo; }
+#if ! CHOWTAPE_HEADLESS
     auto* getOpenGLHelper() { return openGLHelper.get(); }
+#endif
     auto& getOversampling() { return hysteresis.getOSManager(); }
+
+#if JUCE_WASM // for the editor, which runs on a second processor (wclap/)
+    auto& getMagicState() { return magicState; }
+    auto& getScope() { return *scope; }
+    auto& getWowFlutter() { return flutter; }
+    auto& getMixGroups() { return mixGroupsController; }
+    void setTempo (double bpm) { positionInfo.bpm = bpm; }
+    void setIsStereo (bool isStereo);
+    String getWrapperTypeString() const override { return "CLAP"; }
+#endif
 
 private:
     using DryDelayType = chowdsp::DelayLine<float, chowdsp::DelayLineInterpolationTypes::Lagrange5th>;
     void latencyCompensation();
 
+#if ! CHOWTAPE_HEADLESS
     chowdsp::SharedPluginSettings pluginSettings;
+#endif
 
     chowdsp::FloatParameter* inGainDBParam = nullptr;
     chowdsp::FloatParameter* outGainDBParam = nullptr;
@@ -86,18 +103,26 @@ private:
     DryWetProcessor dryWet;
     DryDelayType dryDelay { 1 << 21 };
     GainProcessor outGain;
+#if ! CHOWTAPE_HEADLESS
     OnOffManager onOffManager;
+#endif
 
     AudioBuffer<float> dryBuffer;
 
+#if ! JUCE_WASM || CHOWTAPE_HEADLESS // the base class has one, too, which other builds don't use
     foleys::MagicProcessorState magicState { *this, vts };
+#endif
     TapeScope* scope = nullptr;
 
+#if ! CHOWTAPE_HEADLESS
     MyLNF myLNF;
+#endif
     MixGroupsController mixGroupsController;
     AudioPlayHead::CurrentPositionInfo positionInfo;
 
+#if ! CHOWTAPE_HEADLESS
     std::unique_ptr<chowdsp::OpenGLHelper> openGLHelper = nullptr;
+#endif
 
 #if CHOWDSP_AUTO_UPDATE
     AutoUpdater updater;

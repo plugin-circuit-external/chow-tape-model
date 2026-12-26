@@ -3,8 +3,11 @@
 
 #include "JuceHeader.h"
 
-class LightMeter : public foleys::MagicPlotSource,
+class LightMeter : public foleys::MagicPlotSource
+#if ! CHOWTAPE_HEADLESS
+    ,
                    public SettableTooltipClient
+#endif
 {
 public:
     LightMeter() { rms = 0.0f; }
@@ -20,6 +23,18 @@ public:
      */
     void pushSamples (const juce::AudioBuffer<float>& buffer) override;
 
+#if JUCE_WASM
+    float getLevel() const { return rms; }
+
+    /** The editor's gets it from the module. */
+    void setLevel (float newLevel)
+    {
+        rms = newLevel;
+        resetLastDataFlag();
+    }
+#endif
+
+#if ! CHOWTAPE_HEADLESS
     /**
      This is the callback that creates the plot for drawing.
 
@@ -29,6 +44,7 @@ public:
      @param component grants access to the plot component, e.g. to find the colours from it
      */
     void createPlotPaths (juce::Path& path, juce::Path& filledPath, juce::Rectangle<float> bounds, foleys::MagicPlotComponent& component) override;
+#endif
 
 private:
     std::atomic<float> rms;

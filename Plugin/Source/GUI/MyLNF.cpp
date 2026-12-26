@@ -361,6 +361,9 @@ PopupMenu::Options MyLNF::getOptionsForComboBoxPopupMenu (ComboBox& comboBox, La
 
 #if JUCE_IOS
     return baseOptions.withParentComponent (comboBox.getTopLevelComponent());
+#elif JUCE_WASM
+    // A page has no room below the bottom bar: with the selected item over the box, the menu would show one item or two
+    return baseOptions.withItemThatMustBeVisible (0);
 #else
     return baseOptions;
 #endif

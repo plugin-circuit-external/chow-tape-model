@@ -14,7 +14,11 @@ void TitleComp::paint (Graphics& g)
 
     auto drawText = [=, &g, &b] (const String& text)
     {
+#if JUCE_MAJOR_VERSION >= 8
+        auto width = GlyphArrangement::getStringWidthInt (curFont, text);
+#else
         auto width = curFont.getStringWidth (text);
+#endif
         g.drawFittedText (text, b.removeFromLeft (width), Justification::left, 1);
     };
 
