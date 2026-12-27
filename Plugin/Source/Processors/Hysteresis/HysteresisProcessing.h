@@ -61,11 +61,11 @@ public:
 
                 // check for instability
 #if HYSTERESIS_USE_SIMD
-        auto notIllCondition = ! (xsimd::isnan (M) || (M > upperLim));
+        auto notIllCondition = ! (xsimd::isnan (M) || (M > upperLim) || (M < -upperLim));
         M = xsimd::select (notIllCondition, M, (Float) 0.0);
         H_d = xsimd::select (notIllCondition, H_d, (Float) 0.0);
 #else
-        bool illCondition = std::isnan (M) || M > upperLim;
+        bool illCondition = std::isnan (M) || M > upperLim || M < -upperLim;
         M = illCondition ? 0.0 : M;
         H_d = illCondition ? 0.0 : H_d;
 #endif

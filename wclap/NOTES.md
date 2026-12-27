@@ -67,6 +67,8 @@ Not tested: the page in a native host, two instances in one mix group, long sess
   sample rate or block size changed.
 - A sample at the input that is no finite number counts as 0, and none is louder than 100 dBFS. In the original such a sample
   silences the plugin for good. `reset()` clears all filters. It leaves the delays, which hold more than 80 MB.
+- The hysteresis is stopped when it runs away towards negative values, too. The original only looks for positive ones, and then
+  stays at about +28 dBFS, also after its settings are back at their defaults.
 - The menus of the bottom bar open above it, a page has no room below.
 - The editor is built with a newer foleys_gui_magic, in `foleys_gui_magic`. Its `CHANGES.md` says what was changed there.
 - `CMakeLists.txt` changes a few lines of chowdsp_utils in copies, for JUCE 8 and WebAssembly. xsimd uses its SSE4.1 code, with
