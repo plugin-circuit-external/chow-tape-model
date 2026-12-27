@@ -157,7 +157,7 @@ void ChowtapeModelAudioProcessor::reset()
 // The filters would keep a sample that is no finite number, or becomes none on its way (Chew takes the 4th power), for ever
 void ChowtapeModelAudioProcessor::sanitiseInput (AudioBuffer<float>& buffer)
 {
-    constexpr auto limit = 1.0e5f; // 100 dBFS
+    constexpr auto limit = 100.0f; // +40 dBFS
     for (int ch = 0; ch < buffer.getNumChannels(); ++ch)
     {
         auto* x = buffer.getWritePointer (ch);

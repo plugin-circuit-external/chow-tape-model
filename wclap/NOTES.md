@@ -65,7 +65,7 @@ Not tested: the page in a native host, two instances in one mix group, long sess
 - Fixed, as the original has them, too: `CompressionProcessor` wrote 8 bytes behind its buffers at odd block sizes. RTNeural
   read a sixth input and weight behind the five of the STN mode, which now are 0. `LossFilter` kept its filters' state when the
   sample rate or block size changed.
-- A sample at the input that is no finite number counts as 0, and none is louder than 100 dBFS. In the original such a sample
+- A sample at the input that is no finite number counts as 0, and none is louder than +40 dBFS. In the original such a sample
   silences the plugin for good. `reset()` clears all filters. It leaves the delays, which hold more than 80 MB.
 - The hysteresis is stopped when it runs away towards negative values, too. The original only looks for positive ones, and then
   stays at about +28 dBFS, also after its settings are back at their defaults.
