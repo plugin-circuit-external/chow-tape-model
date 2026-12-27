@@ -14,6 +14,7 @@ struct ToneStage
     ToneStage();
 
     void prepare (double sampleRate, int numChannels);
+    void reset();
     void processBlock (AudioBuffer<float>& buffer);
     void setLowGain (float lowGainDB);
     void setHighGain (float highGainDB);
@@ -27,6 +28,7 @@ public:
 
     static void createParameterLayout (std::vector<std::unique_ptr<RangedAudioParameter>>& params);
     void prepare (double sampleRate, int numChannels);
+    void reset();
     void setDBScale (float newDBScale) { dbScale = newDBScale; };
 
     void processBlockIn (AudioBuffer<float>& buffer);

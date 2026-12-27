@@ -34,6 +34,12 @@ void ToneStage::prepare (double sampleRate, int numChannels)
     }
 }
 
+void ToneStage::reset()
+{
+    for (auto& filter : tone)
+        filter.reset();
+}
+
 void setSmoothValues (std::vector<SmoothGain>& values, float newValue)
 {
     if (newValue == values[0].getTargetValue())
@@ -96,6 +102,12 @@ void ToneControl::prepare (double sampleRate, int numChannels)
 {
     toneIn.prepare (sampleRate, numChannels);
     toneOut.prepare (sampleRate, numChannels);
+}
+
+void ToneControl::reset()
+{
+    toneIn.reset();
+    toneOut.reset();
 }
 
 void ToneControl::processBlockIn (AudioBuffer<float>& buffer)

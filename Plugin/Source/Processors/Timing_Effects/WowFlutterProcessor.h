@@ -16,6 +16,7 @@ public:
     static void createParameterLayout (chowdsp::Parameters& params);
 
     void prepareToPlay (double sampleRate, int samplesPerBlock, int numChannels);
+    void reset();
     void processBlock (AudioBuffer<float>&);
 
 #if JUCE_WASM

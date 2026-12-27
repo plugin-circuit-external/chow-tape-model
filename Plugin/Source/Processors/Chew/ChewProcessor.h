@@ -13,6 +13,7 @@ public:
     static void createParameterLayout (chowdsp::Parameters& params);
 
     void prepare (double sr, int samplesPerBlock, int numChannels);
+    void reset();
     void processBlock (AudioBuffer<float>& buffer);
     void processShortBlock (AudioBuffer<float>& buffer);
 

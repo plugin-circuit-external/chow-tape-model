@@ -185,6 +185,17 @@ void HysteresisProcessor::prepareToPlay (double sampleRate, int samplesPerBlock,
 #endif
 }
 
+void HysteresisProcessor::reset()
+{
+    osManager.reset();
+
+    for (auto& hProc : hProcs)
+        hProc.reset();
+
+    for (auto& filt : dcBlocker)
+        filt.reset();
+}
+
 void HysteresisProcessor::releaseResources()
 {
     osManager.reset();

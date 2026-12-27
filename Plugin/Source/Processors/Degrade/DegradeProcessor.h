@@ -15,6 +15,7 @@ public:
 
     void cookParams();
     void prepareToPlay (double sampleRate, int samplesPerBlock, int numChannels);
+    void reset();
     void processBlock (AudioBuffer<float>& buffer);
 
 private:

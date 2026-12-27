@@ -52,6 +52,12 @@ void WowFlutterProcessor::prepareToPlay (double sampleRate, int samplesPerBlock,
     flutterPlot->prepareToPlay (sampleRate, samplesPerBlock);
 }
 
+void WowFlutterProcessor::reset()
+{
+    for (auto& filt : dcBlocker)
+        filt.reset();
+}
+
 void WowFlutterProcessor::processBlock (AudioBuffer<float>& buffer)
 {
     ScopedNoDenormals noDenormals;

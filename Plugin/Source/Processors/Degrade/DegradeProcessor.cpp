@@ -64,6 +64,14 @@ void DegradeProcessor::prepareToPlay (double sampleRate, int samplesPerBlock, in
     sampleCounter = 0;
 }
 
+void DegradeProcessor::reset()
+{
+    for (auto& filter : filterProc)
+        filter.reset (fs);
+
+    levelDetector.reset();
+}
+
 void DegradeProcessor::processBlock (AudioBuffer<float>& buffer)
 {
     const auto numChannels = buffer.getNumChannels();

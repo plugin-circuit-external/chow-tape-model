@@ -48,6 +48,7 @@ public:
 
     void prepareToPlay (double sampleRate, int samplesPerBlock) override;
     void releaseResources() override;
+    void reset() override;
 
     bool isBusesLayoutSupported (const BusesLayout& layouts) const override;
 
@@ -81,6 +82,7 @@ public:
 private:
     using DryDelayType = chowdsp::DelayLine<float, chowdsp::DelayLineInterpolationTypes::Lagrange5th>;
     void latencyCompensation();
+    static void sanitiseInput (AudioBuffer<float>& buffer);
 
 #if ! CHOWTAPE_HEADLESS
     chowdsp::SharedPluginSettings pluginSettings;

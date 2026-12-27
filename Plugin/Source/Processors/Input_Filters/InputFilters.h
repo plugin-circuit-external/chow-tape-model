@@ -11,6 +11,7 @@ public:
 
     static void createParameterLayout (chowdsp::Parameters& params);
     void prepareToPlay (double sampleRate, int samplesPerBlock, int numChannels);
+    void reset();
     void setMakeupDelay (float newDelaySamples) { makeupDelay.setDelay (newDelaySamples); }
 
     void processBlock (AudioBuffer<float>& buffer);

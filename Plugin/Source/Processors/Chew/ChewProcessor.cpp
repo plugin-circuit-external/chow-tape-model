@@ -35,6 +35,12 @@ void ChewProcessor::prepare (double sr, int samplesPerBlock, int numChannels)
     bypass.prepare (samplesPerBlock, numChannels, bypass.toBool (onOff));
 }
 
+void ChewProcessor::reset()
+{
+    for (auto& filter : filt)
+        filter.reset (sampleRate);
+}
+
 void ChewProcessor::processBlock (AudioBuffer<float>& buffer)
 {
     if (! bypass.processBlockIn (buffer, bypass.toBool (onOff)))

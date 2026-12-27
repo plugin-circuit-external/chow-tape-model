@@ -21,7 +21,9 @@ STNModel::STNModel()
 void STNModel::loadModel (const nlohmann::json& modelJ)
 {
 #if USE_RTNEURAL_STATIC
-    model.parseJson (modelJ);
+    auto json = modelJ;
+    json["in_shape"].back() = 6; // see STNModel.h. A weight that isn't there becomes 0
+    model.parseJson (json);
 #elif USE_RTNEURAL_POLY
     model = RTNeural::json_parser::parseJson<double> (modelJ);
 #endif

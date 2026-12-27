@@ -36,8 +36,20 @@ void CompressionProcessor::prepare (double sr, int samplesPerBlock, int numChann
         dbPlusSmooth[ch].reset (sr, 0.05);
     }
 
-    xDBVec.resize (osFactor * (size_t) samplesPerBlock, 0.0f);
-    compGainVec.resize (osFactor * (size_t) samplesPerBlock, 0.0f);
+    // processBlock() always writes whole SIMD registers
+    constexpr auto inc = xsimd::batch<float>::size;
+    const auto vecSize = inc * chowdsp::Math::ceiling_divide (osFactor * (size_t) samplesPerBlock, inc);
+    xDBVec.resize (vecSize, 0.0f);
+    compGainVec.resize (vecSize, 0.0f);
+}
+
+void CompressionProcessor::reset()
+{
+    if (oversample != nullptr)
+        oversample->reset();
+
+    for (auto& limiter : slewLimiter)
+        limiter.reset();
 }
 
 template <typename T>

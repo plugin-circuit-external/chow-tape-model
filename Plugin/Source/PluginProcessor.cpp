@@ -142,6 +142,30 @@ void ChowtapeModelAudioProcessor::releaseResources()
     hysteresis.releaseResources();
 }
 
+void ChowtapeModelAudioProcessor::reset()
+{
+    inputFilters.reset();
+    toneControl.reset();
+    compressionProcessor.reset();
+    hysteresis.reset();
+    degrade.reset();
+    chewer.reset();
+    lossFilter.reset();
+    flutter.reset();
+}
+
+// The filters would keep a sample that is no finite number, or becomes none on its way (Chew takes the 4th power), for ever
+void ChowtapeModelAudioProcessor::sanitiseInput (AudioBuffer<float>& buffer)
+{
+    constexpr auto limit = 1.0e5f; // 100 dBFS
+    for (int ch = 0; ch < buffer.getNumChannels(); ++ch)
+    {
+        auto* x = buffer.getWritePointer (ch);
+        for (int n = 0; n < buffer.getNumSamples(); ++n)
+            x[n] = std::isfinite (x[n]) ? jlimit (-limit, limit, x[n]) : 0.0f;
+    }
+}
+
 float ChowtapeModelAudioProcessor::calcLatencySamples() const noexcept
 {
     return lossFilter.getLatencySamples() + hysteresis.getLatencySamples() + compressionProcessor.getLatencySamples();
@@ -167,6 +191,7 @@ void ChowtapeModelAudioProcessor::processBlockBypassed (AudioBuffer<float>& buff
 {
     ScopedNoDenormals noDenormals;
 
+    sanitiseInput (buffer);
     dryBuffer.makeCopyOf (buffer, true);
     latencyCompensation();
     buffer.makeCopyOf (dryBuffer, true);
@@ -174,6 +199,8 @@ void ChowtapeModelAudioProcessor::processBlockBypassed (AudioBuffer<float>& buff
 
 void ChowtapeModelAudioProcessor::processAudioBlock (AudioBuffer<float>& buffer)
 {
+    sanitiseInput (buffer);
+
     if (auto* playhead = getPlayHead())
         playhead->getCurrentPosition (positionInfo);
 

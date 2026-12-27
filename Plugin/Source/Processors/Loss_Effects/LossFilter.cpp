@@ -58,6 +58,16 @@ void LossFilter::prepare (float sampleRate, int samplesPerBlock, int numChannels
 
     azimuthProc.prepare (sampleRate, samplesPerBlock);
     bypass.prepare (samplesPerBlock, numChannels, bypass.toBool (onOff));
+    reset();
+}
+
+void LossFilter::reset()
+{
+    for (auto& filter : filters)
+        filter.reset();
+
+    for (auto& filter : bumpFilter)
+        filter.reset();
 }
 
 void LossFilter::calcHeadBumpFilter (float speedIps, float gapMeters, double fs, MultiChannelIIR& filter)

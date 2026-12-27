@@ -44,6 +44,11 @@ isn't the same each time. It was compared with a build that loads them one after
 - "View Source Code", "View User Manual" and the link in the title open a new tab. A native host may ignore it.
 - As in the original, a preset is marked as changed (`*`) after loading a state if the oversampling or the mix group was another.
 
+- The hysteresis mode NR8 with 16x oversampling needs more time than there is at 192 kHz, and nearly all of it at lower rates.
+  Moving the speed or the gap of "Loss" at 192 kHz can cause dropouts: its filter is calculated on the audio thread, as in the
+  original.
+- The oversampling for "Offline" has no effect: the module isn't told when a host renders.
+
 Not tested: the page in a native host, two instances in one mix group, long sessions.
 
 ## What was changed
@@ -57,6 +62,11 @@ Not tested: the page in a native host, two instances in one mix group, long sess
 - `WebPresetsComp.h` is the preset menu without dialogs that block.
 - A value in a preset that is no finite number becomes the parameter's default. The original takes it as it is.
 - `LossFilter` calculates the head bump's coefficients without allocating, `HysteresisSTN` loads its networks without threads.
+- Fixed, as the original has them, too: `CompressionProcessor` wrote 8 bytes behind its buffers at odd block sizes. RTNeural
+  read a sixth input and weight behind the five of the STN mode, which now are 0. `LossFilter` kept its filters' state when the
+  sample rate or block size changed.
+- A sample at the input that is no finite number counts as 0, and none is louder than 100 dBFS. In the original such a sample
+  silences the plugin for good. `reset()` clears all filters. It leaves the delays, which hold more than 80 MB.
 - The menus of the bottom bar open above it, a page has no room below.
 - The editor is built with a newer foleys_gui_magic, in `foleys_gui_magic`. Its `CHANGES.md` says what was changed there.
 - `CMakeLists.txt` changes a few lines of chowdsp_utils in copies, for JUCE 8 and WebAssembly. xsimd uses its SSE4.1 code, with

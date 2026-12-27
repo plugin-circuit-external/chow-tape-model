@@ -14,6 +14,9 @@ public:
     /* Reset fade buffers, filters, and processors. Prepare oversampling */
     void prepareToPlay (double sampleRate, int samplesPerBlock, int numChannels);
 
+    /* Reset the states of all filters and solvers */
+    void reset();
+
     /* Reset oversampling */
     void releaseResources();
 

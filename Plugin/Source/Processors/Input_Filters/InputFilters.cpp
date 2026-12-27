@@ -66,6 +66,12 @@ void InputFilters::prepareToPlay (double sampleRate, int samplesPerBlock, int nu
     makeupBypass.prepare (samplesPerBlock, numChannels, bypass.toBool (onOffParam));
 }
 
+void InputFilters::reset()
+{
+    lowCutFilter.reset();
+    highCutFilter.reset();
+}
+
 void InputFilters::processBlock (AudioBuffer<float>& buffer)
 {
     if (! bypass.processBlockIn (buffer, bypass.toBool (onOffParam)))

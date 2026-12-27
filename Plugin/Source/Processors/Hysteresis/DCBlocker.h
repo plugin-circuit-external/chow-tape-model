@@ -25,6 +25,12 @@ public:
         calcCoefs (dcFreq);
     }
 
+    void reset()
+    {
+        for (auto& filt : hpf)
+            filt.reset();
+    }
+
     void calcCoefs (float fc)
     {
         const static auto butterQs = chowdsp::QValCalcs::butterworth_Qs<float, 2 * NFilt>();
